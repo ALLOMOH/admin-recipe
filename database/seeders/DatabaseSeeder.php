@@ -66,6 +66,14 @@ class DatabaseSeeder extends Seeder
                 'unit' => 'g'
             ]
         ];
+        
+        for ($i = 0 ; $i < 50 ; $i++) {
+            $ingredients[] = [
+                'name' => fake()->word(),
+                'unit' => fake()->randomElement(['g', 'ml', 'none'])
+            ];
+        }
+        
 
         Ingradient::factory()->createMany($ingredients);
 

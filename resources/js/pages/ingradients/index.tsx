@@ -6,21 +6,22 @@ import CollectionPagination from '@/components/collection-pagination';
 import TopActions from '@/components/top-actions';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import SortableTableHead from '@/components/ui/sortable-table-head';
+
 type Props = {
     collection: PaginationCollection<Ingredient>;
-    search: string | null;
+    q: string | null;
 }
 
+export default function index({q , collection}: Props) {
 
-
-export default function index({search , collection}: Props) {
   return (
     <div className=' flex flex-col space-y-4'>
         <Head title="Ingredients" />
 
         <TopActions>
             <Form className='flex gap-1 items-center'  href={ingredients.index().url} >
-                <Input autoFocus type="search" placeholder="Rechercher un ingrédient..." name='q' />
+                <Input defaultValue={q ?? ' '} autoFocus type="search" placeholder="Rechercher un ingrédient..." name='q' />
                 <Button type='submit' >Rechercher</Button>
             </Form>
         </TopActions>
@@ -28,8 +29,8 @@ export default function index({search , collection}: Props) {
         <Table>
             <TableHeader>
                 <TableRow>
-                    <TableHead>ID</TableHead>
-                    <TableHead>Nom</TableHead>
+                    <SortableTableHead field="id">ID</SortableTableHead>
+                    <SortableTableHead field="name">Nom</SortableTableHead>
                     <TableHead>Actions</TableHead>
                 </TableRow>
             </TableHeader>

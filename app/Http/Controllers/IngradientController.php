@@ -16,16 +16,18 @@ class IngradientController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Ingradient::query();
+        $query = Ingradient::query()->orderFromRequest($request);
+        $search = $request->input('q');
 
-        $search = $request->input('search');
-
-
-        if ($request->has('search')) {
-            $query->where('name', 'like', '%' . $search . '%');
+        if($search)
+        {
+            $query->where('name','like',"%{$search}%");
         }
 
+
+
         return Inertia::render('ingradients/index',[
+            'q' => $search,
             'collection' => IngradientResource::collection($query->paginate(10)->withQueryString()),
         ]);
     }
