@@ -77,6 +77,6 @@ class IngradientController extends Controller
      */
     public function destroy(Ingradient $ingradient)
     {
-        //
+        return to_route('ingradients.index')->with('success','Ingradient deleted successfully');
     }
 }

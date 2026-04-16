@@ -1,4 +1,4 @@
-import { Form, Head } from '@inertiajs/react';
+import { Form, Head, Link } from '@inertiajs/react';
 import ingredients from '@/routes/ingradients';
 import { Table, TableHeader, TableBody , TableRow , TableHead, TableCell } from '@/components/ui/table';
 import { Ingredient, PaginationCollection } from '@/types';
@@ -7,6 +7,7 @@ import TopActions from '@/components/top-actions';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import SortableTableHead from '@/components/ui/sortable-table-head';
+import { TrashIcon } from 'lucide-react';
 
 type Props = {
     collection: PaginationCollection<Ingredient>;
@@ -14,6 +15,8 @@ type Props = {
 }
 
 export default function index({q , collection}: Props) {
+    console.log(ingredients.index().url);
+
 
   return (
     <div className=' flex flex-col space-y-4'>
@@ -31,7 +34,7 @@ export default function index({q , collection}: Props) {
                 <TableRow>
                     <SortableTableHead field="id">ID</SortableTableHead>
                     <SortableTableHead field="name">Nom</SortableTableHead>
-                    <TableHead>Actions</TableHead>
+                    <TableHead className="text-end">Actions</TableHead>
                 </TableRow>
             </TableHeader>
             <TableBody>
@@ -42,7 +45,14 @@ export default function index({q , collection}: Props) {
 
                         {/* Actions of item */}
                         <TableCell>
-
+                            <Button asChild size="icon" variant='destructive'>
+                                <Link 
+                                    href={ingredients.destroy(item.id)}
+                                    onBefore={()=> confirm('Voulez vous vraiment supprimer cet ingredient')}
+                                >
+                                    <TrashIcon size={16}/>
+                                </Link>
+                            </Button>
                         </TableCell>
                     </TableRow>
                 ))}
